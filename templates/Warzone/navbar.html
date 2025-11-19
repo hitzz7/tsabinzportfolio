@@ -16,11 +16,7 @@
 <body>
 
     <!-- Discount Banner -->
-    <div class="discount-banner">
-        <div class="banner-message">Welcome to ........</div>
-        <div class="banner-message">15% discount on all products</div>
-        <div class="banner-message">Your Summer is Here!</div>
-    </div>
+    
 
     <!-- Header -->
     <header class="header">
@@ -32,39 +28,14 @@
         
         <nav>
             <ul class="navbar" id="navbar">
-                <li><a href="{% url 'store:product' %}">Neon Light</a></li>
-                <li><a href="#">Steel Letter</a></li>
-                <li><a href="#">Stikers</a></li>
-                <li><a href="#">Bags</a></li>
-                <li><a href="#">vehicles</a></li>
-                <li><a href="#">3D Board</a></li>
-                <li><a href="#">Light Board</a></li>
-                <li><a href="#">Scroll Display</a></li>
+                <li><a href="{% url 'store:product' %}">Portfolio</a></li>
+                <li><a href="#">about</a></li>
+                <li><a href="#">contact</a></li>
                 
             </ul>
-        </nav>
+        </nav>  
 
-        <div class="icons">
-            
-            <a href="#" id="menuBtn"><i class="fas fa-bars"></i></a>
-        </div>
-        <div class="drawer" id="drawer">
-            <ul>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#contact">Contact Us</a></li>
-                
-            </ul>
-        </div>
-
-        <div class="overlay1" id="overlay"></div>
-
-        <div class="hamburger" id="hamburger">
-            <div></div>
-            <div></div>
-            <div></div>
-        </div>
+        
     </header>
 
     <!-- Main Content -->
@@ -114,46 +85,6 @@
         
     </footer>
 
-    <script>
-  const menuBtn = document.getElementById("menuBtn");
-  const drawer = document.getElementById("drawer");
-  const overlay = document.getElementById("overlay");
-
-  // Open drawer
-  menuBtn.addEventListener("click", function (e) {
-    e.preventDefault();
-    drawer.classList.add("open");
-    overlay.classList.add("active");
-  });
-
-  // Close drawer when clicking outside
-  overlay.addEventListener("click", function () {
-    drawer.classList.remove("open");
-    overlay.classList.remove("active");
-  });
-</script>
-
-    <!-- Scripts -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const messages = document.querySelectorAll('.banner-message');
-            let currentIndex = 0;
-            messages.forEach(msg => msg.style.display = 'none');
-            messages[currentIndex].style.display = 'block';
-            setInterval(() => {
-                messages[currentIndex].style.display = 'none';
-                currentIndex = (currentIndex + 1) % messages.length;
-                messages[currentIndex].style.display = 'block';
-            }, 5000);
-        });
-
-        const hamburger = document.getElementById('hamburger');
-        const navbar = document.getElementById('navbar');
-
-        hamburger.addEventListener('click', function () {
-            navbar.classList.toggle('show');
-            this.classList.toggle('active');
-        });
-    </script>
+    
 </body>
 </html>
