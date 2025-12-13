@@ -1,26 +1,32 @@
-# admin.py
 from django.contrib import admin
-from .models import Category, Product, ProductImage,StartaProject,ProjectImage,Project
+from .models import Category, Video, Project, ProjectImage, Contact
 
-# Define an inline class for ProjectImage
-class ProductImageInline(admin.TabularInline):  # You can use StackedInline for a different layout
-    model = ProductImage
-    extra = 1  # Number of empty forms to display in the admin
-
-# Customize the Project admin
-class ProductAdmin(admin.ModelAdmin):
-    inlines = [ProductImageInline] 
-    # Include the ProjectImage inline in the Project admin
-class ProjectImageInline(admin.TabularInline):  # You can use StackedInline for a different layout
+class ProjectImageInline(admin.TabularInline):
     model = ProjectImage
-    extra = 1  # Number of empty forms to display in the admin
+    extra = 1
 
-# Customize the Project admin
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('name', 'description')
+    search_fields = ('name',)
+
+@admin.register(Video)
+class VideoAdmin(admin.ModelAdmin):
+    list_display = ('name', 'url_link')
+    search_fields = ('name',)
+
+@admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    inlines = [ProjectImageInline] 
+    list_display = ('title', 'category', 'price', 'date_created', 'date_updated')
+    list_filter = ('category', 'date_created')
+    search_fields = ('title',)
+    inlines = [ProjectImageInline]
 
-# Register your models
-admin.site.register(Category)
-admin.site.register(Product, ProductAdmin)  
-admin.site.register(Project, ProjectAdmin) 
-admin.site.register(StartaProject)# Use the custom ProjectAdmin
+@admin.register(ProjectImage)
+class ProjectImageAdmin(admin.ModelAdmin):
+    list_display = ('project', 'is_feature')
+
+@admin.register(Contact)
+class ContactAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'mobile',)
+    search_fields = ('name', 'email')

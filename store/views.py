@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import Category,Project,ProjectImage,Product,ProductImage
+from .models import Category, Project, ProjectImage, Video, Contact
 from django.shortcuts import render, get_object_or_404
 from django.shortcuts import render, redirect
 from .forms import ContactForm
@@ -8,37 +8,52 @@ from django.conf import settings
 
 def home(request):
     
-    products = Product.objects.all()
+    
     projects = Project.objects.all()
-    return render(request,'Warzone/home.html',{'projects':projects,'products':products});
+    return render(request,'Warzone/home.html',{'projects':projects});
 
-def product(request):
+
+
+
+
+def project_list(request):
+    videos = Video.objects.all()
+    projects = Project.objects.all()
     categories = Category.objects.all()
-    products = Product.objects.all()
-    return render(request, 'Warzone/product.html', {'categories': categories,'products': products},)
 
-def project(request):
-    projects = Project.objects.all()
-    
-    return render(request, 'Warzone/work.html', {'projects': projects})
+    context = {
+        "videos": videos,
+        "projects": projects,
+        "categories": categories,
+    }
 
-def project_detail(request,project_id):
-    project = get_object_or_404(Project,pk=project_id)
-    images = project.images.all()
-    return render(request,'Warzone/projectdetail.html',{'project':project,'images':images})
-    
-    
+    return render(request, "Warzone/work.html", context)
 
 
-def product_list(request, category_id):
-    category = get_object_or_404(Category, pk=category_id)
-    products = category.products.all()  # Uses the related_name 'projects'
-    return render(request, 'Warzone/category_detail.html', {'category': category, 'products': products})
+def category_projects(request, category_id):
+    category = Category.objects.get(id=category_id)
+    projects = Project.objects.filter(category=category)
 
-def product_detail(request, product_id):
-    product = get_object_or_404(Product, pk=product_id)
-    images = product.images.all()  # Uses the related_name 'images'
-    return render(request, 'Warzone/productdetail.html', {'product': product, 'images': images})
+    # Prepare a dictionary mapping each project to its images
+    projects_with_images = []
+    for project in projects:
+        images = project.images.all()  # related_name from ProjectImage
+        projects_with_images.append({
+            "project": project,
+            "images": images
+        })
+
+    context = {
+        "category": category,
+        "projects_with_images": projects_with_images
+    }
+    return render(request, "Warzone/projectdetail.html", context)
+
+
+
+def video_list(request):
+    videos = Video.objects.all()
+    return render(request, "video_list.html", {"videos": videos})
 
 def services(request):
     return render(request, 'Warzone/services.html')
@@ -46,8 +61,13 @@ def work(request):
     return render(request, 'Warzone/work.html')
 def about(request):
     return render(request, 'Warzone/about.html')
+
 def contact(request):
     return render(request, 'Warzone/contact.html')
+
+def project_showcase(request):
+    projects = Project.objects.all()
+    return render(request, 'Warzone/project.html', {'projects': projects})
 
 def contactc(request):
     if request.method == 'POST':

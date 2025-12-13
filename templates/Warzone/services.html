@@ -4,53 +4,125 @@
 {% block title %}Work{% endblock %}
 
 {% block content %}
-<div class="services-section" style ="margin-top:60px">
-    <h2>Our Services</h2>
-    <div class="service-box">
-        <img src="{% static 'instal.jpg' %}" alt="Service Image" class="service-image">
-        <div class="service-text">
-            <h3>Services for CCTV Installment</h3>
+<style>
+    /* Hero Section */
+.services-hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #000;
+    color: #fff;
+}
+
+.services-hero h1 {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.services-hero p {
+    margin-top: 10px;
+    font-size: 18px;
+    opacity: 0.8;
+}
+
+/* Service Cards Section */
+.services-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+    padding: 60px 10%;
+}
+
+.service-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.service-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.service-card h2 {
+    font-size: 22px;
+    margin: 20px;
+    font-weight: 600;
+}
+
+.service-card p {
+    font-size: 16px;
+    margin: 0 20px 25px;
+    color: #555;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .services-hero h1 {
+        font-size: 32px;
+    }
+    .services-hero p {
+        font-size: 15px;
+    }
+}
+
+</style>
+<section class="services-hero">
+    <h1>Our Services</h1>
+    <p>Showcasing style, creativity, and premium fashion solutions tailored just for you.</p>
+</section>
+
+<section class="services-section">
+    <div class="service-card">
+        <img src="{% static 'jack.jpg' %}" alt="Fashion Styling">
+        <h2>Fashion Styling</h2>
+        <p>Professional styling for shoots, editorials, events, and brand campaigns.</p>
+    </div>
+
+    <div class="service-card">
+        <img src="{% static 'jack.jpg' %}" alt="Lookbook Design">
+        <h2>Lookbook Design</h2>
+        <p>High-end lookbook creation with premium photography and layout curation.</p>
+    </div>
+
+    <div class="service-card">
+        <img src="{% static 'jack.jpg' %}" alt="Wardrobe Planning">
+        <h2>Wardrobe Planning</h2>
+        <p>Personal wardrobe consultation for events, travel, and everyday looks.</p>
+    </div>
+
+    <div class="service-card">
+        <img src="{% static 'jack.jpg' %}" alt="Brand Identity">
+        <h2>Brand Identity</h2>
+        <p>Complete creative direction for fashion brands and influencers.</p>
+    </div>
+</section>
+<div class="about-section">
+    
+    <div class="about-box">
+        <div class="about-text">
+            <h2>Our Services</h2>
             <p>
-                Enhance your security with our professional CCTV services, tailored to your needs, ensuring a strong online presence.Enhance your security with our professional CCTV services, tailored to your needs, ensuring a strong online presence.
+                We offer a complete range of professional printing and packaging services to help your business stand out, including custom-designed packaging for retail, corporate, and industrial needs, high-quality stickers and labels, eye-catching indoor and outdoor signage, and all types of custom printing from business cards to brochures. With fast delivery across the UAE and to clients in Qatar, Oman, Saudi Arabia, and beyond, we ensure top quality and timely service every time.
             </p>
-            <button class="button">View our Services</button>
+            
+            <button class="button">More Services</button>
         </div>
-    </div>
-    
-    <div class="service-cards">
-        <div class="cardd">
-            <img src="{% static 'inst.jpg' %}" alt="Maintenance Image" class="card-image">
-            <div class="overlay">
-                <h4>Installation</h4>
-            </div>
-        </div>
-        <div class="cardd">
-            <img src="{% static 'gin.jpg' %}" alt="Maintenance Image" class="card-image">
-            <div class="overlay">
-                <h4>Maintenance</h4>
-            </div>
-        </div>
-        <div class="cardd">
-            <img src="{% static 'moni.jpg' %}" alt="Maintenance Image" class="card-image">
-            <div class="overlay">
-                <h4>Support</h4>
-            </div>
-        </div>
+        <img src="{% static 'swim.jpg' %}"  loading="lazy" alt="Service Image" class="about-image">
+        
     </div>
     
     
+    
 </div>
-<div class="bg-image">
-    <video controls autoplay muted loop>
-        <source src="{% static 'camera1.mp4' %}" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
-    <div class="text-overlay1">
-        <h1>"Safety through surveillance."
-            "Always watching, always protecting."</h1>
-            <p>asjhdjashfjahf jfsjahfj asjfhasjf jasnfjasnfjasnfjansjfnajsbf</p>
-            <button class="button">About us</button>
-</div>
-</div>
+
 
 {% endblock %}

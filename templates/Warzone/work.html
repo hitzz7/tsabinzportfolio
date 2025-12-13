@@ -1,129 +1,427 @@
 {% extends './navbar.html' %}
 {% load static %}
-
+{% load youtube_filters %} 
 {% block title %}Our Work{% endblock %}
 
 {% block content %}
+<!-- HERO SECTION -->
+<section class="work-hero">
+    <h1>Our Work</h1>
+    <p>Distinctive projects, iconic moments, and bold visual stories.</p>
+</section>
+
+<!-- INTRO STATEMENT -->
+<section class="work-intro">
+    <h2>Explore a showcase of our signature projects, blending creativity, style, and refined execution.</h2>
+</section>
+<section class="work-collection-music">
+    <div class="collection-music-center">
+        <button class="collection-music-btn active" type="button" id="collectionBtn">
+            Collection
+        </button>
+        <button class="collection-music-btn" type="button" id="musicVideoBtn">
+            Music Video
+        </button>
+    </div>
+</section>
+<!--
+This script does not fundamentally change the styling (such as CSS properties or layout) of the .four-grid-section.
+Instead, it only toggles the visibility (display property) of .four-grid-section and .video-cards-section
+in response to clicking the "Collection" or "Music Video" buttons.
+The grid's size, spacing, colors, and all other style rules are set by your CSS (e.g., in home.css) and are not modified by this script.
+-->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // This script only toggles the visibility of sections, not their grid/layout styling.
+    const collectionBtn = document.getElementById("collectionBtn");
+    const musicVideoBtn = document.getElementById("musicVideoBtn");
+    const fourGridSection = document.querySelector(".four-grid-section");
+    const videoSection = document.querySelector(".video-cards-section");
+
+    // Show grid section by default, hide video section
+    if(fourGridSection) fourGridSection.style.display = "grid";
+    if(videoSection) videoSection.style.display = "none";
+
+    collectionBtn.addEventListener("click", function() {
+        collectionBtn.classList.add("active");
+        musicVideoBtn.classList.remove("active");
+        if(fourGridSection) fourGridSection.style.display = "grid";
+        if(videoSection) videoSection.style.display = "none";
+    });
+
+    musicVideoBtn.addEventListener("click", function() {
+        musicVideoBtn.classList.add("active");
+        collectionBtn.classList.remove("active");
+        if(fourGridSection) fourGridSection.style.display = "none";
+        if(videoSection) videoSection.style.display = "block";
+    });
+});
+</script>
 <style>
-    .work-section {
-        padding: 20px;
-        text-align: center;
-        margin-top:60px;
-    }
-    
-    .projects-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 100px;
-        justify-items:center;
-        margin-top: 60px;
-    }
-    
-    .project-card {
-        width:100%;
-        max-width: 990px;
-    height: 500px;
-    background: rgb(236, 236, 236);
-    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, 
-                rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, 
-                rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    border-radius: 8px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    overflow: hidden;
-    padding: 0px;
-    position:relative;
-    }
-    
-    .project-card:hover {
-        transform: translateY(-5px);
-    }
-    
-    .project-card .image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius:0px;
-    
-    }
-    .project-card .overlay{
-        position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+.work-collection-music {
     display: flex;
     justify-content: center;
     align-items: center;
-     /* Semi-transparent overlay */
-    color: white;
-    font-size: 18px;
-    font-family: 'Calton', sans-serif;
+    padding: 68px 0 52px 0;
+    background: #fff;
+}
+.collection-music-center {
     text-align: center;
-    pointer-events: none;
-
+    max-width: 650px;
+    margin: 0 auto;
+}
+.collection-music-btn {
+    background: #fff;
+    color: #181818;
+    padding: 20px 48px;
+    border: 2px solid #181818;
+    border-radius: 0;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 18px 0 0;
+    box-shadow: none;
+    transition: background 0.18s, color 0.18s;
+}
+.collection-music-btn:last-child {
+    margin-right: 0;
+}
+.collection-music-btn:hover,
+.collection-music-btn:focus,
+.collection-music-btn.active {
+    background: #181818;
+    color: #fff;
+    outline: none;
+}
+@media (max-width: 700px) {
+    .work-collection-music {
+        padding: 36px 0 30px 0;
     }
-    
-    .project-card .details {
-        padding: 10px;
+    .collection-music-btn {
+        font-size: 16px;
+        padding: 13px 25px;
+        margin: 0 10px 10px 0;
+        display: inline-block;
     }
-    
-    .project-card .overlay h3 {
-        margin: 0 0 10px;
-        font-size: 68px;
-        letter-spacing:10px;
+    .collection-music-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
-    
-    .project-card .details p {
-        font-size: 14px;
-        color: #666;
-    }
-    h2 {
-        text-align: center; /* Centers the text horizontally */
-        margin-top:40px;
-        /* Optional: Add some spacing around the heading */
-    }
-    
-    
+}
 
 </style>
-<div class="work-section">
-    <h2>Our Projects</h2>
-    <div class="projects-grid">
-        {% for project in projects %}
-        <a href="{% url 'store:project_detail' project.id %}">
-        <div class="project-card">
-            <div class="image">
-                {% for image in project.images.all %}
-                    {% if image.is_feature %}
-                        
-                            <img src="{{ image.image.url }}" alt="{{ project.title }} Featured Image">
-                        
-                    {% endif %}
-                {% endfor %}
-            </div>
-            <div class="overlay">
-                <h3>{{ project.title }}</h3>
-                
-            </div>
+
+
+
+
+
+<section class="video-cards-section">
+  <div class="video-cards-container">
+    <div class="video-cards-wrapper" id="videoCardsWrapper">
+      
+      {% for video in videos %}
+      <div class="video-card">
+        <a href="{{ video.url_link }}" target="_blank">
+          <img 
+            src="https://img.youtube.com/vi/{{ video.url_link|youtube_id }}/hqdefault.jpg" 
+            alt="{{ video.name }}"
+          >
+        </a>
+        <div class="video-card-overlay">
+          <h3>{{ video.name }}</h3>
+          <p>{{ video.description }}</p>
         </div>
-        {% empty %}
-        <p>No projects available at the moment.</p>
-        {% endfor %}
+      </div>
+      {% endfor %}
+      
     </div>
-</div>
-    <h2 >Projects completed</h2>
-    <div class="project-logos">
-        
-        <div class="company-logo">
-            <img src="{% static 'bb.png' %}" alt="Company 1">
+    <button class="video-slider-next" id="videoSliderNext" aria-label="Next videos">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+</section>
+
+<!-- GALLERY SHOWCASE (Dynamic from Category objects) -->
+<section class="four-grid-section">
+    {% for category in categories %}
+      <a href="{% url 'store:category_projects' category.id %}" class="four-grid-item category-grid-item" data-category-id="{{ category.id }}">
+        <img src="{{ category.image.url }}" loading="lazy" alt="{{ category.name }}">
+        <div class="four-overlay">
+          <h2>{{ category.name }}</h2>
+          <p>{{ category.description }}</p>
+          <div class="four-overlayb">
+            <button class="button" type="button">Shop Now</button>
+          </div>
         </div>
-        <div class="company-logo">
-            <img src="{% static 'gand.png' %}" alt="Company 2">
-        </div>
-       
-    </div>
+      </a>
+    {% endfor %}
+  </section>
+  
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('.view-projects-btn').forEach(function(btn) {
+      btn.addEventListener('click', function(event) {
+        var catId = event.target.getAttribute('data-category-id');
+        var projectList = document.getElementById('projects-list-' + catId);
+        if (projectList) {
+          var currentlyVisible = projectList.style.display === 'block';
+          // Hide all project lists
+          document.querySelectorAll('.category-projects-list').forEach(function(list) {
+            list.style.display = 'none';
+          });
+          // Toggle this project list
+          projectList.style.display = currentlyVisible ? 'none' : 'block';
+        }
+      });
+    });
+  });
+</script>
+<style>
+  .category-projects-list {
+    margin-top: 18px;
+    border-top: 1px solid #ececec;
+    padding-top: 12px;
+    background: #fafafa;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.04);
+  }
+  .category-project-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .category-project-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eee;
+  }
+  .category-project-info h4 {
+    font-size: 18px;
+    margin: 0 0 6px;
+  }
+  .category-project-info p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 4px;
+  }
+  .button.small {
+    font-size: 13px;
+    padding: 6px 16px;
+    margin-top: 4px;
+    border-radius: 4px;
+  }
+</style>
+<!-- PROJECTS/CLIENTS SECTION -->
+
+<!-- CALL TO ACTION -->
+<section class="work-cta-section">
+    <h2>Ready for your next project?</h2>
+    <p>Let's work together to create something extraordinary.</p>
+    <a href="#contact" class="work-cta-btn">Book a Session</a>
+</section>
+
+<style>
+.work-hero {
+    text-align: center;
+    padding: 110px 20px 70px 20px;
+    background: #101010;
+    color: #fff;
+}
+.work-hero h1 {
+    font-size: 54px;
+    letter-spacing: 2px;
+}
+.work-hero p {
+    font-size: 20px;
+    opacity: 0.85;
+    margin-top: 12px;
+}
+.work-intro {
+    padding: 30px 12vw;
+    text-align: center;
+}
+.work-intro h2 {
+    font-size: 32px;
+    font-weight: 500;
+    color: #181818;
+    margin-bottom: 16px;
+}
+
+.work-gallery-section {
+    padding: 60px 0 20px 0;
+    background: #fff;
+}
+.work-gallery-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+.work-gallery-header h3 {
+    font-size: 28px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+.work-gallery-header p {
+    color: #777;
+    font-size: 18px;
+}
+.work-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-items: center;
+}
+.work-gallery-item {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8f8f8;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.08);
+}
+.work-gallery-item.large {
+    grid-row: span 2;
+    grid-column: span 2;
+    min-height: 420px;
+}
+.work-gallery-item.medium {
+    grid-row: span 2;
+    min-height: 400px;
+}
+.work-gallery-item.small {
+    min-height: 200px;
+}
+.work-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.work-gallery-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.5);
+    padding: 28px 21px 18px 21px;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.work-gallery-item:hover .work-gallery-overlay,
+.work-gallery-item:focus-within .work-gallery-overlay {
+    opacity: 1;
+}
+.work-gallery-overlay h4 {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 0 7px 0;
+}
+.work-gallery-overlay p {
+    font-size: 16px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.work-projects-section {
+    background: #181818;
+    color: #fff;
+    padding: 56px 12vw 44px 12vw;
+    text-align: center;
+}
+.work-projects-section h2 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+.work-projects-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 44px;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    max-width: 900px;
+}
+.work-projects-logos img {
+    height: 46px;
+    max-width: 170px;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.2) contrast(0.94);
+    opacity: 0.9;
+}
+
+.work-cta-section {
+    background: #fff;
+    color: #111;
+    text-align: center;
+    padding: 78px 15vw 75px 15vw;
+}
+.work-cta-section h2 {
+    font-size: 42px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+.work-cta-section p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+.work-cta-btn {
+    display: inline-block;
+    padding: 18px 46px;
+    background: #0e0e0e;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 20px;
+    transition: background 0.18s;
+}
+.work-cta-btn:hover, .work-cta-btn:focus {
+    background: #2e2e2e;
+    color: #fff;
+}
+
+@media (max-width: 1024px) {
+    .work-gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+    .work-gallery-item.large,
+    .work-gallery-item.medium {
+        grid-row: unset;
+        min-height: 230px;
+    }
+}
+
+@media (max-width: 700px) {
+    .work-hero h1 {
+        font-size: 34px;
+    }
+    .work-intro h2, .work-projects-section h2 {
+        font-size: 24px;
+    }
+    .work-gallery-header h3 {
+        font-size: 20px;
+    }
+    .work-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+    .work-gallery-item {
+        min-height: 140px;
+    }
+    .work-cta-section h2 {
+        font-size: 22px;
+    }
+    .work-cta-section {
+        padding: 38px 7vw 38px 7vw;
+    }
+}
+</style>
+
 {% endblock %}

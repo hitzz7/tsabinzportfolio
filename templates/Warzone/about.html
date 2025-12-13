@@ -4,124 +4,233 @@
 {% block title %}About Us{% endblock %}
 
 {% block content %}
+<!-- HERO SECTION -->
+<section class="about-hero">
+    <h1>About Me</h1>
+    <p>Your story deserves to be told with elegance and style.</p>
+</section>
+
+<!-- BIG INTRO STATEMENT -->
+<section class="about-intro">
+    <h2>I am a fashion creative who believes in timeless beauty, minimal aesthetics, and bold visual storytelling.</h2>
+</section>
+
+<!-- IMAGE + TEXT SECTION -->
+<section class="about-main">
+    <div class="about-image">
+        <img src="{% static 'jack.jpg' %}" alt="Profile">
+    </div>
+    <div class="about-text">
+        <h3>Hello, I’m [Your Name]</h3>
+        <p>
+            I am a fashion stylist and creative director specializing in modern, clean, 
+            and luxurious visuals. Over the years, I’ve worked with models, creators, 
+            brands, and photographers to bring their vision to life with a refined aesthetic.
+        </p>
+
+        <p>
+            Whether it's editorial shoots, fashion campaigns, lookbooks, or personal styling, 
+            my approach blends creativity with precision. I focus on crafting visuals that 
+            feel elegant, artistic, and unforgettable.
+        </p>
+
+        <p>
+            My goal is simple: to create fashion stories that stay in your mind.
+        </p>
+
+        <a href="#contact" class="about-btn">Work With Me</a>
+    </div>
+</section>
+
+<!-- EXPERIENCE SECTION -->
+<section class="experience-section">
+    <h2>Experience</h2>
+    <div class="experience-grid">
+
+        <div class="exp-box">
+            <h3>Fashion Styling</h3>
+            <p>4+ years creating modern, luxury-inspired editorial and commercial looks.</p>
+        </div>
+
+        <div class="exp-box">
+            <h3>Creative Direction</h3>
+            <p>Visual concepts, moodboards, shoot planning & aesthetic direction.</p>
+        </div>
+
+        <div class="exp-box">
+            <h3>Model Portfolio</h3>
+            <p>Helping new and professional models build standout portfolios.</p>
+        </div>
+
+        <div class="exp-box">
+            <h3>Brand Identity</h3>
+            <p>Fashion brand visuals that communicate luxury and style.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- VALUES SECTION -->
+
+
+
+<!-- STATS SECTION -->
+
+<!-- CTA SECTION -->
+<section class="cta-about">
+    <h2>Let’s Create Something Beautiful</h2>
+    <p>Your next project deserves a premium visual experience.</p>
+    <a href="#contact" class="cta-about-btn">Book a Session</a>
+</section>
 <style>
-    .about-section {
-        padding: 40px;
-        text-align: center;
-        margin-top:60px;
-        
-    }
-    
-    
-    .about-section h3 {
-        font-size: 72px;
-        font-family:"Calton",sans-serif;
-        margin-bottom: 20px;
-    }
-     h4 {
-        font-size: 52px;
-        font-family:"Calton",sans-serif;
-        margin:15px;
-        text-align:center;
-    }
-    
-    .about-content {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width:1400px;
-        gap: 100px;
-        margin-top: 100px;
-    }
-    
-    .about-content .image img {
-        width: 100%;
-        height:auto;
-        object-fit:cover;
-        border-radius: 8px;
-    }
-    
-    .about-content .text {
-        max-width: 600px;
-        text-align: left;
-        font-size: 26px;
-        font-family: 'Itronz', sans-serif;
-        line-height: 1.6;
-        margin-bottom:100px;
-    }
-    
+    /* HERO */
+.about-hero {
+    text-align: center;
+    padding: 120px 20px;
+    background: #000;
+    color: #fff;
+}
+.about-hero h1 {
+    font-size: 50px;
+    letter-spacing: 2px;
+}
+.about-hero p {
+    font-size: 18px;
+    opacity: 0.8;
+    margin-top: 10px;
+}
 
+/* INTRO */
+.about-intro {
+    padding: 80px 12%;
+    text-align: center;
+}
+.about-intro h2 {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* MAIN SECTION */
+.about-main {
+    display: flex;
+    gap: 40px;
     
+    padding: 60px 12%;
+    align-items: center;
+}
+.about-image img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.about-text h3 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+.about-text p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+.about-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 35px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 40px;
+}
+
+/* EXPERIENCE */
+.experience-section {
+    padding: 80px 10%;
+}
+.experience-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.exp-box {
+    padding: 25px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    transition: .3s;
+}
+.exp-box:hover {
+    border-color: #000;
+}
+
+/* VALUES */
+.values-section {
+    padding: 80px 10%;
+    background: #fafafa;
+}
+.values-section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+.value-box {
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+.value-box:hover {
+    border-color: #000;
+}
+
+/* STATS */
+.stats-section {
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    gap: 20px;
+}
+.stats-section .stat h2 {
+    font-size: 40px;
+}
+.stats-section .stat p {
+    margin-top: 5px;
+    opacity: 0.7;
+}
+
+/* CTA */
+.cta-about {
+    text-align: center;
+    padding: 100px 20px;
+    background: #000;
+    color: white;
+}
+.cta-about-btn {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 14px 40px;
+    background: white;
+    color: black;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .about-main {
+        flex-direction: column;
+    }
+    .stats-section {
+        flex-direction: column;
+    }
+}
+
 </style>
-<div class="about-section">
-    <h2>About Us</h2>
-    
-    <div class="about-content">
-        <div class="image">
-            <img src="{% static 'instal.jpg' %}" alt="About Us">
-        </div>
-        <div class="text">
-            <h3>who are itronz?</h3>
-            <p>
-                Our mission is to deliver exceptional quality and ensure customer satisfaction. With a dedicated team and years of experience, we strive to make a positive impact in the industry.
-            </p>
-        </div>
-    </div>
-</div>
-<h4> We specialize in providing top-notch products and services that meet your needs.</h4>
-<h4> We specialize in providing top-notch products and services that meet your needs.</h4>
-<div class="testimonial-section">
-    <h2>What Our Clients Say</h2>
-    <div class="testimonial-container">
-        <div class="testimonial-card">
-            <img src="{% static 'gand.png' %}" alt="Client Logo" class="client-logo">
-            <p>"Itronz provided exceptional service and exceeded our expectations. Their dedication and attention to detail were remarkable."</p>
-            <h4>John Doe</h4>
-            <div class="client-title">CEO, TechCo</div>
-        </div>
-        <div class="testimonial-card">
-            <img src="{% static 'bb.png' %}" alt="Client Logo" class="client-logo">
-            <p>"The team at Itronz is professional, skilled, and highly dependable. We've seen a significant improvement in our operations thanks to their efforts."</p>
-            <h4>Jane Smith</h4>
-            <div class="client-title">Founder, WebSolutions</div>
-        </div>
-        <div class="testimonial-card">
-            <img src="{% static 'client_logo3.jpg' %}" alt="Client Logo" class="client-logo">
-            <p>"Itronz went above and beyond in delivering top-quality products. We highly recommend their services to anyone looking for reliable results."</p>
-            <h4>Michael Brown</h4>
-            <div class="client-title">Managing Director, Innovate Ltd.</div>
-        </div>
-    </div>
-</div>
-
-<div class="bg-image">
-    <video controls autoplay muted loop>
-        <source src="{% static 'camera1.mp4' %}" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
-    <div class="text-overlay1">
-        <h1>"Safety through surveillance."
-            "Always watching, always protecting."</h1>
-            <p>asjhdjashfjahf jfsjahfj asjfhasjf jasnfjasnfjasnfjansjfnajsbf</p>
-            <button class="button">About us</button>
-</div>
-</div>
-<div class="project-stats">
-    <div class="stat-item">
-        <h1>Projects Completed</h1>
-        <i class="fas fa-check-circle"></i>
-        <span>30+</span>
-    </div>
-    <div class="stat-item">
-        <h1>Years of Experience</h1>
-        <i class="fas fa-clock"></i>
-        <span>2yrs</span>
-    </div>
-    <div class="stat-item">
-        <h1>Team Members</h1>
-        <i class="fas fa-users"></i>
-        <span>15+</span>
-    </div>
-</div>
-
 {% endblock %}

@@ -1,42 +1,426 @@
 {% extends './navbar.html' %}
 {% load static %}
 
-{% block title %}Baskin Robbins{% endblock %}
+{% block title %}Tsabinz Official{% endblock %}
 
 {% block content %}
 <div class="bg-image">
-    
-        <img src="{% static 'heroimg.jpg' %}" alt="image">
         
+    
+        <video autoplay muted loop playsinline preload="metadata" poster="{% static 'black.png' %}">
+            <source src="{% static 'tsabinztake1.webm' %}" type="video/webm" alt="Tsabinz TGIF Fashion Week">
+            <source src="{% static 'tsabinztake2.mp4' %}" type="video/mp4" alt="Tsabinz TGIF Fashion Week">
+            Your browser does not support the video tag.
+        </video>
+            
     
     <div class="text-overlay">
-        <div class="google-review">
-            <span class="rating-text">Excellent 4.5 out of 5</span>
-            <span class="stars">
-            <i class="fas fa-star"></i>
-            
-            </span>
-            
-        </div>
-        <h1>Your Logo </h1>
-        <p>Printing & Sigane for your Business</p>
-        <button class="button">Contact Us</button>
+        
+        <h1>Tsabinz</h1>
+        <p>Portfolio</p>
+        <button class="button">View our latest collections</button>
 
-        <div class="sales-label">1000+ Printing &Sinage Made</div>
+        
         
     </div>
-    <div class="social-media">
-        <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
-        
-    </div>
+    
     
 
     
    
 </div>
+<section class="heading-section">
+    <h3>View Collection</h3>
+    <h2>Discover products that match your style and personality</h2>
+    <button class="button">View all Collection</button>
+</section>
+
+ 
+  
+  
+  
 
 
 
 
+
+
+
+
+
+
+ <section class="four-grid-section">
+    <div class="four-grid-item">
+      <img src="{% static "top.jpg"%}"  loading="lazy" alt="Tsabinz Tops">
+      <div class="four-overlay">
+        <h2>Tops</h2>
+        <p>perfect for any occasion, crafted for comfort and modern fashion.</p>
+        <div class="four-overlayb">
+            <button class="button" type="button">Shop Now</button>
+
+          
+      </div>
+      </div>
+    </div>
+    <div class="four-grid-item">
+      <img src="{% static "body.jpg"%}" loading="lazy" alt="Tsabinz Dresses">
+      <div class="four-overlay">
+        <h2>Dress</h2>
+        <p>Sleek and flattering dresses that hug your curves</p>
+        <div class="four-overlayb">
+            <button class="button" type="button">Shop Now</button>
+      </div>
+      </div>
+    </div>
+    <div class="four-grid-item">
+      <img src="{% static "jack.jpg"%}" loading="lazy" alt="Tsabinz Jackets">
+      <div class="four-overlay">
+        <h2>Jackets</h2>
+        <p>Chic and cozy jackets that keep you warm </p>
+        <div class="four-overlayb">
+            <button class="button" type="button">Shop Now</button>
+      </div>
+      </div>
+    </div>
+    <div class="four-grid-item">
+      <img src="{% static "swim.jpg"%}" loading="lazy" alt="Tsabinz SwimWear">
+      <div class="four-overlay">
+        <h2>Swim Wear</h2>
+        <p>Make your Summer Unforgettable</p>
+        <div class="four-overlayb">
+            <button class="button" type="button">Shop Now</button>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="heading-section">
+    <h3>Music Videos</h3>
+    <h2>Exclusive fashion designs crafted to shine on every music video set</h2>
+    <button class="button">View Music Videos</button>
+  </section>
+<!-- Video Cards Slider Section -->
+<section class="video-cards-section">
+  <div class="video-cards-container">
+    <div class="video-cards-wrapper" id="videoCardsWrapper">
+      <div class="video-card">
+        <video muted loop playsinline autoplay>
+          <source src="" type="video/webm">
+          <source src="" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-card-overlay">
+          <h3>Collection 1</h3>
+          <p>Explore our latest designs</p>
+        </div>
+      </div>
+      <div class="video-card">
+        <video muted loop playsinline>
+          <source src="{% static 'winter.mp4' %}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-card-overlay">
+          <h3>Collection 2</h3>
+          <p>Discover new styles</p>
+        </div>
+      </div>
+      <div class="video-card">
+        <video muted loop playsinline>
+          <source src="{% static 'tsabinztake1.webm' %}" type="video/webm">
+          <source src="{% static 'tsabinztake2.mp4' %}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-card-overlay">
+          <h3>Collection 3</h3>
+          <p>Latest fashion trends</p>
+        </div>
+      </div>
+      <div class="video-card">
+        <video muted loop playsinline>
+          <source src="{% static 'winter.mp4' %}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-card-overlay">
+          <h3>Collection 4</h3>
+          <p>Premium quality designs</p>
+        </div>
+      </div>
+    </div>
+    <button class="video-slider-next" id="videoSliderNext" aria-label="Next videos">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+</section>
+
+<section class="heading-section">
+  <h3>Our Services</h3>
+  <h2>Creating stunning outfits and styles that define your brand and personality</h2>
+  
+</section>
+  <div class="about-section">
+    
+    <div class="about-box">
+        <div class="about-text">
+            <h2>Our Services</h2>
+            <p>
+                We offer a complete range of professional printing and packaging services to help your business stand out, including custom-designed packaging for retail, corporate, and industrial needs, high-quality stickers and labels, eye-catching indoor and outdoor signage, and all types of custom printing from business cards to brochures. With fast delivery across the UAE and to clients in Qatar, Oman, Saudi Arabia, and beyond, we ensure top quality and timely service every time.
+            </p>
+            
+            <button class="button">More Services</button>
+        </div>
+        <img src="{% static 'swim.jpg' %}"  loading="lazy" alt="Service Image" class="about-image">
+        
+    </div>
+    
+    
+    
+</div>
+
+
+
+ 
+
+  
+
+
+   
+
+
+    <!-- Section 3: Image Left -->
+    
+      
+
+<!-- Gallery Section -->
+<section class="gallery-section">
+  <div class="gallery-header">
+    <h3>2025 Collection</h3>
+    
+    <p>Explore our curated collection of fashion photography and design inspiration</p>
+  </div>
+  
+  <div class="gallery-grid">
+    <div class="gallery-item large">
+      <img src="{% static 'swim.jpg' %}" alt="Swimwear Collection" loading="lazy">
+      <div class="gallery-overlay">
+        <h4>Summer Vibes</h4>
+        <p>Make waves this season</p>
+      </div>
+    </div>
+    
+    <div class="gallery-item medium">
+      <img src="{% static 'body.jpg' %}" alt="Elegant Dresses" loading="lazy">
+      <div class="gallery-overlay">
+        <h4>Elegant Dresses</h4>
+        <p>Timeless elegance redefined</p>
+      </div>
+    </div>
+    
+    <div class="gallery-item small">
+      <img src="{% static 'top.jpg' %}" alt="Fashion Collection" loading="lazy">
+      <div class="gallery-overlay">
+        <h4>Spring Collection</h4>
+        <p>Fresh designs for the new season</p>
+      </div>
+    </div>
+    
+    <div class="gallery-item small">
+      <img src="{% static 'jack.jpg' %}" alt="Winter Jackets" loading="lazy">
+      <div class="gallery-overlay">
+        <h4>Winter Essentials</h4>
+        <p>Stay warm in style</p>
+      </div>
+    </div>
+    
+    
+</section>
+<section class="heading-section testimonial-section">
+  <h3>Testimonials</h3>
+  <h2>What our clients say about our fashion designs</h2>
+  
+</section>
+<section class="testimonial-section">
+    <div class="testimonial-container">
+      <div class="testimonial-cards-wrapper" id="testimonialCardsWrapper">
+  
+        <div class="testimonial-card">
+          <img src="{% static 'body.jpg' %}" alt="Client 1">
+          <p>"Amazing work — boosted our sales and the site loads so fast! Great communication and timely delivery. Highly recommended.Great communication and timely delivery. Highly recommended."</p>
+          <strong>Rina Sharma</strong>
+          <span>Founder, R. Boutique</span>
+        </div>
+  
+        <div class="testimonial-card">
+          <img src="{% static 'body.jpg' %}" alt="Client 2">
+          <p>"Great communication and timely delivery. Highly recommended."</p>
+          <strong>Samir K.</strong>
+          <span>Marketing Lead</span>
+        </div>
+  
+        <div class="testimonial-card">
+          <img src="{% static 'client3.jpg' %}" alt="Client 3">
+          <p>"They transformed our brand identity — the results speak for themselves."</p>
+          <strong>Priya B.</strong>
+          <span>CEO, Atelier</span>
+        </div>
+  
+        <div class="testimonial-card">
+          <img src="{% static 'client4.jpg' %}" alt="Client 4">
+          <p>"Professional, creative, and affordable — perfect combo."</p>
+          <strong>Deepak R.</strong>
+          <span>Store Owner</span>
+        </div>
+  
+      </div>
+  
+      
+      <button class="testimonial-slider-next" id="testimonialNext">&#10095;</button>
+    </div>
+  </section>
+  <section class="heading-section testimonial-section">
+    <h3>About us</h3>
+    <h2>About tsabinz</h2>
+    
+</section>
+
+<div class="about-section">
+    
+    <div class="about-box">
+        <div class="about-text">
+            <h2>About us</h2>
+            <p>
+                We offer a complete range of professional printing and packaging services to help your business stand out, including custom-designed packaging for retail, corporate, and industrial needs, high-quality stickers and labels, eye-catching indoor and outdoor signage, and all types of custom printing from business cards to brochures. With fast delivery across the UAE and to clients in Qatar, Oman, Saudi Arabia, and beyond, we ensure top quality and timely service every time.
+            </p>
+            
+            <button class="button">More Services</button>
+        </div>
+        <img src="{% static 'swim.jpg' %}"  loading="lazy" alt="Service Image" class="about-image">
+        
+    </div>
+    
+    
+    
+</div>
+<section class="heading-section">
+    <h3>Our Collection</h3>
+    <h2>Timeless designs that speak simplicity and sophistication</h2>
+    
+  </section>
+
+  
+  
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const wrapper = document.getElementById('videoCardsWrapper');
+  const nextBtn = document.getElementById('videoSliderNext');
+  const cards = wrapper.querySelectorAll('.video-card');
+  const totalCards = cards.length;
+  let currentIndex = 0;
+  const cardsPerView = 2;
+
+  // Calculate how many positions we can slide to
+  const maxIndex = Math.max(0, totalCards - cardsPerView);
+
+  // Play videos when they come into view
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.5
+  };
+
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target.querySelector('video');
+      if (entry.isIntersecting) {
+        video.play().catch(e => console.log('Video play failed:', e));
+      } else {
+        video.pause();
+      }
+    });
+  }, observerOptions);
+
+  cards.forEach(card => {
+    videoObserver.observe(card);
+  });
+
+  // Next button functionality
+  nextBtn.addEventListener('click', function() {
+    if (currentIndex < maxIndex) {
+      currentIndex += 1; // Move by 1 position (showing next 2 cards)
+      if (currentIndex > maxIndex) {
+        currentIndex = maxIndex;
+      }
+      updateSlider();
+    } else {
+      // Loop back to start
+      currentIndex = 0;
+      updateSlider();
+    }
+  });
+
+  function updateSlider() {
+    if (cards.length === 0) return;
+    const cardWidth = cards[0].offsetWidth;
+    const gap = 30;
+    const translateX = -(currentIndex * (cardWidth + gap));
+    wrapper.style.transform = `translateX(${translateX}px)`;
+  }
+
+  // Handle window resize
+  let resizeTimer;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      currentIndex = 0;
+      updateSlider();
+    }, 250);
+  });
+
+  // Initialize
+  updateSlider();
+});
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+      const wrapper = document.getElementById('testimonialCardsWrapper');
+      const nextBtn = document.getElementById('testimonialNext');
+      const prevBtn = document.getElementById('testimonialPrev');
+      const cards = wrapper.querySelectorAll('.testimonial-card');
+      let totalCards = cards.length;
+      let currentIndex = 0;
+      let cardsPerView = window.innerWidth < 768 ? 1 : 2;
+    
+      function updateSlider() {
+        const cardWidth = cards[0].offsetWidth;
+        const gap = 30;
+        const translateX = -(currentIndex * (cardWidth + gap));
+        wrapper.style.transform = `translateX(${translateX}px)`;
+      }
+    
+      function nextSlide() {
+        const maxIndex = totalCards - cardsPerView;
+        currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
+        updateSlider();
+      }
+    
+      function prevSlide() {
+        const maxIndex = totalCards - cardsPerView;
+        currentIndex = currentIndex > 0 ? currentIndex - 1 : maxIndex;
+        updateSlider();
+      }
+    
+      nextBtn.addEventListener('click', nextSlide);
+      prevBtn.addEventListener('click', prevSlide);
+    
+      window.addEventListener('resize', function(){
+        cardsPerView = window.innerWidth < 768 ? 1 : 2;
+        // reset slider to start on resize
+        currentIndex = 0;
+        updateSlider();
+      });
+    
+      // initialize
+      updateSlider();
+    });
+    </script>
 
 {% endblock %}

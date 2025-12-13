@@ -4,183 +4,362 @@
 {% block title %}Contact Us{% endblock %}
 
 {% block content %}
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f0f4f8;
-    }
 
-    .contact-section {
-        padding: 50px 20px;
-        background-color: #f9f9f9;
-        text-align: center;
-    }
+<!-- CONTACT HERO -->
+<section class="contact-hero">
+    <h1>Contact Me</h1>
+    <p>Let’s create something stylish together.</p>
+</section>
 
-    .contact-section h1 {
-        font-size: 42px;
-        color: #222;
-        margin-bottom: 20px;
-        font-weight: 700;
-    }
+<!-- CONTACT MAIN WRAPPER -->
+<section class="contact-container">
 
-    .contact-section p {
-        font-size: 18px;
-        color: #666;
-        margin-bottom: 40px;
-        line-height: 1.6;
-    }
+    <!-- LEFT: CONTACT INFORMATION -->
+    <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>If you have any project, booking, or inquiry — feel free to contact me.</p>
 
-    .contact-details {
-        font-size: 40px;
-        font-weight: bold;
-        margin-bottom: 60px;
-        margin-top:40px;
-        font-family:"Itronz",sans-serif;
-    }
+        <div class="info-box">
+            <h3>Email</h3>
+            <p>yourname@gmail.com</p>
+        </div>
 
-    .contact-details span {
-        display: inline-block;
-        margin: 0 20px;
-        
-        color: #333;
-    }
+        <div class="info-box">
+            <h3>Phone</h3>
+            <p>+977-98XXXXXXXX</p>
+        </div>
 
-    .form-container {
-        max-width: 800px;
-        margin: 0 auto;
-        background: #ffffff;
-        padding: 30px;
-        border-radius: 0px;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-    }
+        <div class="info-box">
+            <h3>Location</h3>
+            <p>Kathmandu, Nepal</p>
+        </div>
 
-    .form-group {
-        margin-bottom: 20px;
-        text-align: left;
-        font-size:30px;
-        font-family: "Calton",sans-serif;
-    }
-
-    .form-group input,
-    .form-group textarea {
-        width: 95%;
-        padding: 12px 15px;
-        border: 1px solid #ddd;
-        border-radius: 0px;
-        font-size: 16px;
-        background: #fafafa;
-        transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-        border-color: #0097b2;
-        box-shadow: 0 0 6px rgba(0, 151, 178, 0.5);
-        outline: none;
-    }
-
-    .form-group label {
-        margin-bottom: 8px;
-        display: block;
-        font-weight: bold;
-        color: #444;
-    }
-
-    .submit-button {
-        font-size: 18px;
-        padding: 10px 24px;
-        background-color: #D0FF71;
-        color: black;
-        font-weight: bold;
-        border: none;
-        border-radius: 0px;
-        width: auto;
-        cursor: pointer;
-        display: inline-block;
-        align-self: center;
-        font-family:'itronz',sans-serif;
-        transition: background-color 0.3s ease;
-        
-    }
-
-    .submit-button:hover {
-        background-color: black;
-        color:white;
-    }
-
-    .form-container form {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    .form-container form input,
-    .form-container form textarea {
-        font-family: "Itronz",sans-serif;
-    }
-
-    /* Styling for the office info section */
-    .contact-header {
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        background-color: #333;
-        color: white;
-        padding: 10px 0;
-        margin-top: 30px;
-    }
-
-    .contact-header div {
-        display: flex;
-        align-items: center;
-        font-size: 18px;
-        
-    }
-
-    .contact-header div i {
-        margin-right: 8px;
-    }
-
-</style>
-
-<!-- Contact Section -->
-<div class="contact-section" style="margin-top:60px">
-    <h2>Contact Us</h2>
-
-    <!-- Added office details in a horizontal row -->
-    <div class="contact-details">
-        <span><strong>Location</strong><br> Kathmandu, Nepal</span>
-        <span><strong>Email</strong><br>info@example.com</span>
-        <span><strong>Phone</strong><br> +977 123 456 789</span>
+        <!-- Start of Selection -->
+        <div class="info-box">
+            <h3>Links</h3>
+            <div class="contact-icons" style="font-size: 1.7em;">
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" title="Facebook" style="margin-right:14px; color:#4267B2;">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram" style="margin-right:14px; color:#C13584;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/97798XXXXXXXX" target="_blank" rel="noopener" title="WhatsApp" style="margin-right:14px; color:#25D366;">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://twitter.com/" target="_blank" rel="noopener" title="Twitter" style="margin-right:14px; color:#1DA1F2;">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn" style="color:#2867B2;">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
     </div>
 
-    <h2>We'd love to hear from you! Please fill out the form below and we'll get back to you shortly.</h2>
-    <div class="form-container">
-        <form action="{% url 'store:contactc' %}" method="post">
+    <!-- RIGHT: CONTACT FORM -->
+    <div class="contact-form">
+        <h2>Send a Message</h2>
+        <form method="POST" action="">
             {% csrf_token %}
             <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <input type="text" name="name" placeholder="Your Name" required>
             </div>
             <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="Your Email" required>
+                <input type="email" name="email" placeholder="Your Email" required>
             </div>
             <div class="form-group">
-                <label for="mobile">Phone Number</label>
-                <input type="text" id="mobile" name="mobile" placeholder="Your Phone Number" required>
+                <input type="text" name="mobile" placeholder="Your Mobile" required>
             </div>
             <div class="form-group">
-                <label for="description">Message</label>
-                <textarea id="description" name="description" rows="5" placeholder="Tell us more about your project" required></textarea>
+                <textarea name="description" placeholder="Your Message" required></textarea>
             </div>
-            <button type="submit" class="submit-button">Get Started</button>
+            <button type="submit" class="contact-btn">Send Message</button>
         </form>
+        
     </div>
-</div>
+    <style>
+    /* Align the contact form and adjust width */
+    .contact-container {
+        display: flex;
+        gap: 50px;
+        padding: 80px 10%;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    /* Make form box a bit wider and remove border-radius */
+    .contact-form {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        box-shadow: 0 6px 32px 0 rgba(0,0,0,0.08);
+        padding: 40px 48px 32px;
+        margin: 0 auto;
+        max-width: 560px;
+        min-width: 400px;
+        border-radius: 0 !important;
+        border: 1px solid #ddd;
+        justify-content: center;
+    }
+    .contact-form h2 {
+        font-size: 32px;
+        margin-bottom: 32px;
+        text-align: center;
+        color: #111;
+    }
+    .contact-form form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        width: 100%;
+    }
+    .contact-form .form-group {
+        display: flex;
+        width: 100%;
+    }
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #bbb;
+        border-radius: 0 !important;
+        font-size: 16px;
+        background: #f8f8f8;
+        margin: 0;
+        transition: border .2s;
+        resize: none;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+        outline: none;
+        border: 1.5px solid #333;
+        background: #fff;
+    }
+    .contact-form textarea {
+        min-height: 110px;
+        max-width: 100%;
+    }
+    .contact-btn {
+        width: 100%;
+        background: #111;
+        color: #fff;
+        padding: 13px 0;
+        border: none;
+        border-radius: 0 !important;
+        font-size: 17px;
+        font-weight: 500;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: background .15s;
+        text-transform: uppercase;
+    }
+    .contact-btn:hover {
+        background: #222;
+    }
 
-<!-- Contact Info below form -->
+    /* Info-box sizing: adjust specifically for each box, remove border-radius */
+    .contact-info {
+        flex: 1;
+        min-width: 220px;
+        max-width: 375px;
+        display: flex;
+        flex-direction: column;
+    }
+    .info-box {
+        margin-top: 16px;
+        padding: 11px 19px;
+        border-radius: 0 !important;
+        border: 1px solid #eee;
+        background: #f8f8f8;
+        width: 90%;
+        font-size: 15px;
+    }
+    .contact-info .info-box:first-of-type {
+        max-width: 230px;  /* Email - a bit smaller */
+        font-size: 14px;
+    }
+    .contact-info .info-box:nth-of-type(2) {
+        max-width: 230px; /* Phone - a bit smaller */
+        font-size: 14px;
+    }
+    .contact-info .info-box:nth-of-type(3) {
+        max-width: 340px; /* Location - a bit bigger */
+        font-size: 16px;
+    }
+    .info-box h3 {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+    .social-links {
+        margin-top: 30px;
+        display: flex;
+        gap: 18px;
+        align-items: center;
+    }
+    .social-links a {
+        display: flex;
+        align-items: center;
+        font-size: 17px;
+        color: #111;
+        text-decoration: none;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 0;
+        border-bottom: 1px solid transparent;
+        transition: .2s;
+    }
+    .social-links a:hover {
+        border-color: #111;
+        color: #0077b5;
+    }
+    .social-links i {
+        font-size: 19px;
+        margin-right: 4px;
+    }
+    @media (max-width: 900px) {
+        .contact-container {
+            flex-direction: column;
+            gap: 32px;
+            padding: 30px 5vw;
+            align-items: stretch;
+        }
+        .contact-info {
+            max-width: 100%;
+            min-width: 0;
+        }
+        .info-box,
+        .contact-info .info-box:first-of-type,
+        .contact-info .info-box:nth-of-type(2),
+        .contact-info .info-box:nth-of-type(3){
+            max-width: 100% !important;
+        }
+        .contact-form {
+            max-width: 100%;
+            min-width: 0;
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+    </style>
+    <!-- Font Awesome CDN for icons -->
+    
+<!-- MAP (OPTIONAL) -->
+
+<style>
+    /* HERO */
+.contact-hero {
+    padding: 120px 20px;
+    text-align: center;
+    background: #000;
+    color: #fff;
+}
+.contact-hero h1 {
+    font-size: 48px;
+    letter-spacing: 1px;
+}
+.contact-hero p {
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+/* CONTACT WRAPPER */
+.contact-container {
+    display: flex;
+    gap: 50px;
+    padding: 80px 10%;
+}
+
+/* LEFT SECTION */
+.contact-info {
+    flex: 1;
+}
+.contact-info h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+.info-box {
+    margin-top: 20px;
+}
+.info-box h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+.social-links {
+    margin-top: 30px;
+}
+.social-links a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #000;
+    border-bottom: 1px solid transparent;
+    transition: .3s;
+}
+.social-links a:hover {
+    border-color: #000;
+}
+
+/* FORM */
+.contact-form {
+    flex: 1;
+    background: #fafafa;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+.contact-form h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+}
+.contact-form textarea {
+    height: 150px;
+}
+.contact-btn {
+    width: 100%;
+    padding: 14px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: .3s;
+}
+.contact-btn:hover {
+    background: #333;
+}
+
+/* MAP */
+.map-section {
+    padding: 80px 10%;
+}
+.map-box {
+    width: 100%;
+    height: 300px;
+    background: #ddd;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+    }
+}
+
+</style>
 
 {% endblock %}
