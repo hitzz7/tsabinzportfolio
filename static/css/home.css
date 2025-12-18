@@ -275,15 +275,15 @@
   .text-overlay {
     padding: 0 10px;
   }
+  .text-overlay .button {
+    position: absolute !important;
+    bottom: 150px !important;
+    right: 0px !important;
+    pointer-events: auto;
+  }
+  
 }
 
-.text-overlay .button {
-  
-  right: -150px;
-  bottom: 150px;
-  
-  pointer-events: auto;
-}
 
 @media (max-width: 480px) {
   .bg-image {
@@ -317,15 +317,7 @@
     margin-bottom: 15px;
   }
 
-  .button {
-    padding: 10px 20px;
-    font-size: 16px;
-  }
-
-  .button::after {
-    bottom: -3px;
-    height: 1px;
-  }
+  
 }
 
 
@@ -1540,8 +1532,8 @@
 @media (max-width: 480px) {
     .about-image {
         width: 100%;
-        height: 220px;
-        max-height: 260px;
+        height: 420px;
+        max-height: 360px;
         object-fit: cover;
         object-position: center center;
     }
